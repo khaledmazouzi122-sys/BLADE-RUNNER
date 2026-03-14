@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KHALED MAZOUZI22</title>
+  <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-deep: #050508;
+      --fg: #e0e0e8;
+      --muted: #6a6a7a;
+      --cyan: #00e5ff;
+      --magenta: #ff0066;
+      --orange: #ff6a00;
+      --card: rgba(15, 15, 25, 0.85);
+      --border: rgba(0, 229, 255, 0.2);
+      --glow-cyan: 0 0 30px rgba(0, 229, 255, 0.5);
+      --glow-magenta: 0 0 30px rgba(255, 0, 102, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Mono', monospace;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      animation: grain 0.5s steps(10) infinite;
+    }
+
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-1%, -1%); }
+      20% { transform: translate(1%, 1%); }
+      30% { transform: translate(-1%, 1%); }
+      40% { transform: translate(1%, -1%); }
+      50% { transform: translate(-1%, 0); }
+      60% { transform: translate(1%, 0); }
+      70% { transform: translate(0, -1%); }
+      80% { transform: translate(0, 1%); }
+      90% { transform: translate(-1%, -1%); }
+    }
+
+    /* CRT Scanlines */
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.15) 2px,
+        rgba(0, 0, 0, 0.15) 4px
+      );
+    }
+
+    /* Glitch Text Effect */
+    .glitch-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 6vw, 5rem);
+      text-transform: uppercase;
+      position: relative;
+      text-shadow: 
+        0 0 10px var(--cyan),
+        0 0 20px var(--cyan),
+        0 0 40px var(--cyan);
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch-title::before {
+      color: var(--magenta);
+      animation: glitch-1 2s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      transform: translateX(-2px);
+    }
+
+    .glitch-title::after {
+      color: var(--cyan);
+      animation: glitch-2 3s infinite linear alternate-reverse;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      transform: translateX(2px);
+    }
+
+    @keyframes glitch-1 {
+      0%, 90%, 100% { transform: translateX(0); }
+      92% { transform: translateX(-5px) skewX(-2deg); }
+      94% { transform: translateX(3px); }
+      96% { transform: translateX(-3px) skewX(1deg); }
+      98% { transform: translateX(2px); }
+    }
+
+    @keyframes glitch-2 {
+      0%, 88%, 100% { transform: translateX(0); }
+      90% { transform: translateX(4px) skewX(2deg); }
+      93% { transform: translateX(-4px); }
+      95% { transform: translateX(2px) skewX(-1deg); }
+      97% { transform: translateX(-2px); }
+    }
+
+    /* Neon Marquee */
+    .neon-marquee {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.05), transparent);
+    }
+
+    .marquee-content {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.875rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0 3rem;
+      color: var(--muted);
+    }
+
+    .marquee-item span {
+      color: var(--cyan);
+      text-shadow: 0 0 10px var(--cyan);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .parallax-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120%;
+      overflow: hidden;
+    }
+
+    .city-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: bottom center;
+      background-repeat: repeat-x;
+    }
+
+    /* Rain Effect Canvas */
+    #rain-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Reflection Surface */
+    .reflection-surface {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.02));
+      transform: scaleY(-1);
+      opacity: 0.3;
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.5;
+    }
+
+    .glass-card:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan), inset 0 0 30px rgba(0, 229, 255, 0.05);
+      transform: translateY(-4px);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--cyan), var(--magenta), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.35rem;
+      top: 2rem;
+      width: 10px;
+      height: 10px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--cyan);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover::before {
+      transform: scale(1.5);
+      box-shadow: 0 0 25px var(--cyan), 0 0 50px var(--cyan);
+    }
+
+    .timeline-year {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: var(--magenta);
+      letter-spacing: 0.2em;
+      text-shadow: 0 0 10px var(--magenta);
+    }
+
+    /* Character Cards */
+    .character-card {
+      position: relative;
+      padding: 2rem;
+      cursor: pointer;
+    }
+
+    .character-card .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-deep), var(--card));
+      border: 2px solid var(--border);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .character-card:hover .avatar {
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .character-card .avatar svg {
+      width: 60px;
+      height: 60px;
+      stroke: var(--cyan);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+    }
+
+    .character-card:hover .avatar svg {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .character-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .character-card:hover .character-name {
+      text-shadow: 0 0 20px var(--cyan);
+    }
+
+    .character-role {
+      font-size: 0.75rem;
+      color: var(--magenta);
+      text-align: center;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .character-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 1rem;
+      line-height: 1.8;
+    }
+
+    /* Theme Panel */
+    .theme-panel {
+      position: relative;
+      padding: 2.5rem;
+    }
+
+    .theme-icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .theme-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--cyan);
+      opacity: 0.6;
+      transition: all 0.4s ease;
+    }
+
+    .theme-panel:hover .theme-icon svg {
+      opacity: 1;
+      filter: drop-shadow(0 0 15px var(--cyan));
+    }
+
+    .theme-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .theme-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--magenta);
+      box-shadow: 0 0 10px var(--magenta);
+      transition: all 0.4s ease;
+    }
+
+    .theme-panel:hover .theme-title::after {
+      width: 100%;
+    }
+
+    /* Quote Wall */
+    .quote-item {
+      position: relative;
+      padding: 2rem;
+      border-left: 3px solid var(--border);
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+
+    .quote-item:hover {
+      border-left-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.03);
+    }
+
+    .quote-text {
+      font-size: 1.125rem;
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .quote-text::before {
+      content: '"';
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      color: var(--cyan);
+      opacity: 0.3;
+      position: absolute;
+      top: -1rem;
+      left: -1rem;
+    }
+
+    .quote-author {
+      font-size: 0.75rem;
+      color: var(--magenta);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .quote-movie {
+      font-size: 0.625rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Typewriter Cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--cyan);
+      margin-left: 2px;
+      animation: blink 1s infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Button Styles */
+    .cyber-btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cyber-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+      transition: all 0.4s ease;
+    }
+
+    .cyber-btn:hover::before {
+      left: 100%;
+    }
+
+    .cyber-btn:hover {
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* Section Headers */
+    .section-header {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-header span {
+      color: var(--cyan);
+      text-shadow: 0 0 30px var(--cyan);
+    }
+
+    /* Ambient Glow */
+    .ambient-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .glow-cyan {
+      background: var(--cyan);
+    }
+
+    .glow-magenta {
+      background: var(--magenta);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .glitch-title::before,
+      .glitch-title::after,
+      .marquee-content,
+      .grain-overlay {
+        animation: none;
+      }
+      
+      .reveal,
+      .timeline-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .timeline {
+        padding-left: 1.5rem;
+      }
+      
+      .timeline-item::before {
+        left: -1.85rem;
+        width: 8px;
+        height: 8px;
+      }
+
+      .character-card .avatar {
+        width: 100px;
+        height: 100px;
+      }
+    }
+
+    /* Focus States */
+    .cyber-btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--cyan);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <!-- Grain & Scanlines Overlays -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-50 px-6 py-4 backdrop-blur-md bg-gradient-to-b from-black/80 to-transparent">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <a href="#" class="font-['Orbitron'] text-sm tracking-[0.3em] text-white">
+        KHALED<span class="text-[var(--cyan)]">MAZOUZI22</span>
+      </a>
+      <div class="hidden md:flex gap-8">
+        <a href="#timeline" class="nav-link">Timeline</a>
+        <a href="#characters" class="nav-link">Characters</a>
+        <a href="#themes" class="nav-link">Themes</a>
+        <a href="#quotes" class="nav-link">Quotes</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Ambient Glows -->
+    <div class="ambient-glow glow-cyan" style="top: 20%; left: 10%;"></div>
+    <div class="ambient-glow glow-magenta" style="top: 60%; right: 5%;"></div>
+    
+    <!-- Parallax Cityscape -->
+    <div class="parallax-container" id="parallax-container">
+      <svg class="city-layer" id="city-far" viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" style="opacity: 0.3;">
+        <defs>
+          <linearGradient id="cityGradFar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#0a0a15;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#000;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect fill="url(#cityGradFar)" width="100%" height="100%"/>
+        <g fill="#0f0f1a">
+          <rect x="50" y="300" width="60" height="300"/>
+          <rect x="130" y="250" width="80" height="350"/>
+          <rect x="230" y="320" width="50" height="280"/>
+          <rect x="300" y="200" width="100" height="400"/>
+          <rect x="420" y="280" width="70" height="320"/>
+          <rect x="510" y="350" width="40" height="250"/>
+          <rect x="570" y="180" width="90" height="420"/>
+          <rect x="680" y="260" width="60" height="340"/>
+          <rect x="760" y="300" width="80" height="300"/>
+          <rect x="860" y="220" width="70" height="380"/>
+          <rect x="950" y="280" width="90" height="320"/>
+          <rect x="1060" y="240" width="60" height="360"/>
+          <rect x="1140" y="310" width="50" height="290"/>
+          <rect x="1210" y="190" width="100" height="410"/>
+          <rect x="1330" y="270" width="70" height="330"/>
+          <rect x="1420" y="230" width="80" height="370"/>
+          <rect x="1520" y="290" width="60" height="310"/>
+          <rect x="1600" y="250" width="90" height="350"/>
+          <rect x="1710" y="300" width="70" height="300"/>
+          <rect x="1800" y="260" width="60" height="340"/>
+        </g>
+      </svg>
+      
+      <svg class="city-layer" id="city-mid" viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" style="opacity: 0.5;">
+        <defs>
+          <linearGradient id="cityGradMid" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#0a0a15;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#000;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect fill="url(#cityGradMid)" width="100%" height="100%"/>
+        <g fill="#080810">
+          <rect x="30" y="350" width="80" height="250"/>
+          <rect x="140" y="280" width="100" height="320"/>
+          <rect x="270" y="320" width="70" height="280"/>
+          <rect x="370" y="240" width="120" height="360"/>
+          <rect x="520" y="300" width="90" height="300"/>
+          <rect x="640" y="360" width="60" height="240"/>
+          <rect x="730" y="220" width="110" height="380"/>
+          <rect x="870" y="290" width="80" height="310"/>
+          <rect x="980" y="330" width="100" height="270"/>
+          <rect x="1110" y="260" width="70" height="340"/>
+          <rect x="1210" y="300" width="90" height="300"/>
+          <rect x="1330" y="240" width="80" height="360"/>
+          <rect x="1440" y="310" width="60" height="290"/>
+          <rect x="1530" y="270" width="100" height="330"/>
+          <rect x="1660" y="340" width="70" height="260"/>
+          <rect x="1760" y="280" width="80" height="320"/>
+        </g>
+        <g fill="#00e5ff" opacity="0.3">
+          <rect x="160" y="300" width="4" height="6"/>
+          <rect x="175" y="310" width="4" height="6"/>
+          <rect x="190" y="295" width="4" height="6"/>
+          <rect x="390" y="260" width="4" height="6"/>
+          <rect x="410" y="280" width="4" height="6"/>
+          <rect x="430" y="250" width="4" height="6"/>
+          <rect x="750" y="240" width="4" height="6"/>
+          <rect x="770" y="260" width="4" height="6"/>
+          <rect x="790" y="250" width="4" height="6"/>
+          <rect x="810" y="270" width="4" height="6"/>
+          <rect x="1340" y="260" width="4" height="6"/>
+          <rect x="1360" y="280" width="4" height="6"/>
+          <rect x="1380" y="270" width="4" height="6"/>
+          <rect x="1550" y="290" width="4" height="6"/>
+          <rect x="1570" y="310" width="4" height="6"/>
+          <rect x="1590" y="300" width="4" height="6"/>
+        </g>
+        <g fill="#ff0066" opacity="0.2">
+          <rect x="165" y="320" width="4" height="6"/>
+          <rect x="180" y="330" width="4" height="6"/>
+          <rect x="395" y="290" width="4" height="6"/>
+          <rect x="420" y="300" width="4" height="6"/>
+          <rect x="755" y="280" width="4" height="6"/>
+          <rect x="780" y="290" width="4" height="6"/>
+          <rect x="1345" y="300" width="4" height="6"/>
+          <rect x="1370" y="290" width="4" height="6"/>
+          <rect x="1555" y="320" width="4" height="6"/>
+          <rect x="1580" y="330" width="4" height="6"/>
+        </g>
+      </svg>
+      
+      <svg class="city-layer" id="city-near" viewBox="0 0 1920 600" preserveAspectRatio="xMidYMax slice" style="opacity: 0.8;">
+        <defs>
+          <linearGradient id="cityGradNear" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#05050a;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#000;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <rect fill="url(#cityGradNear)" width="100%" height="100%"/>
+        <g fill="#030306">
+          <rect x="0" y="400" width="100" height="200"/>
+          <rect x="120" y="350" width="130" height="250"/>
+          <rect x="280" y="380" width="90" height="220"/>
+          <rect x="400" y="320" width="150" height="280"/>
+          <rect x="580" y="370" width="110" height="230"/>
+          <rect x="720" y="340" width="80" height="260"/>
+          <rect x="830" y="300" width="140" height="300"/>
+          <rect x="1000" y="360" width="100" height="240"/>
+          <rect x="1130" y="330" width="120" height="270"/>
+          <rect x="1280" y="380" width="90" height="220"/>
+          <rect x="1400" y="350" width="100" height="250"/>
+          <rect x="1530" y="310" width="130" height="290"/>
+          <rect x="1690" y="370" width="80" height="230"/>
+          <rect x="1800" y="340" width="120" height="260"/>
+        </g>
+        <g>
+          <rect x="450" y="360" width="60" height="8" fill="#00e5ff" opacity="0.8">
+            <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="860" y="340" width="80" height="8" fill="#ff0066" opacity="0.7">
+            <animate attributeName="opacity" values="0.7;0.3;0.7" dur="3s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="1150" y="370" width="50" height="8" fill="#ff6a00" opacity="0.6">
+            <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.5s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="1550" y="350" width="70" height="8" fill="#00e5ff" opacity="0.7">
+            <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <g fill="#00e5ff" opacity="0.5">
+          <rect x="140" y="370" width="5" height="8"/>
+          <rect x="160" y="380" width="5" height="8"/>
+          <rect x="180" y="390" width="5" height="8"/>
+          <rect x="420" y="340" width="5" height="8"/>
+          <rect x="450" y="350" width="5" height="8"/>
+          <rect x="480" y="360" width="5" height="8"/>
+          <rect x="850" y="320" width="5" height="8"/>
+          <rect x="880" y="330" width="5" height="8"/>
+          <rect x="910" y="340" width="5" height="8"/>
+          <rect x="1150" y="350" width="5" height="8"/>
+          <rect x="1180" y="360" width="5" height="8"/>
+          <rect x="1210" y="370" width="5" height="8"/>
+          <rect x="1550" y="330" width="5" height="8"/>
+          <rect x="1580" y="340" width="5" height="8"/>
+          <rect x="1610" y="350" width="5" height="8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Rain Canvas -->
+    <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 text-center px-6">
+      <p class="text-[var(--muted)] text-xs tracking-[0.5em] uppercase mb-6 font-['Orbitron']">
+        Welcome to my world
+      </p>
+      <h1 class="glitch-title" data-text="KHALED MAZOUZI22">KHALED MAZOUZI22</h1>
+      <p class="text-lg md:text-xl text-[var(--muted)] mt-6 max-w-xl mx-auto font-light">
+        More human than human is our motto.
+      </p>
+      <div class="mt-10">
+        <button class="cyber-btn" onclick="document.getElementById('timeline').scrollIntoView({behavior: 'smooth'})">
+          Explore
+        </button>
+      </div>
+    </div>
+
+    <!-- Neon Marquee -->
+    <div class="neon-marquee absolute bottom-0 left-0 right-0 z-10">
+      <div class="marquee-content">
+        <span class="marquee-item">Los Angeles <span>2019</span></span>
+        <span class="marquee-item">Tyrell Corporation</span>
+        <span class="marquee-item">Replicant</span>
+        <span class="marquee-item">Voight-Kampff</span>
+        <span class="marquee-item">Off-World Colonies</span>
+        <span class="marquee-item">Tannhauser Gate</span>
+        <span class="marquee-item">Wallace Corp</span>
+        <span class="marquee-item">Los Angeles <span>2049</span></span>
+        <span class="marquee-item">Baseline Test</span>
+        <span class="marquee-item">Joi</span>
+        <span class="marquee-item">Los Angeles <span>2019</span></span>
+        <span class="marquee-item">Tyrell Corporation</span>
+        <span class="marquee-item">Replicant</span>
+        <span class="marquee-item">Voight-Kampff</span>
+        <span class="marquee-item">Off-World Colonies</span>
+        <span class="marquee-item">Tannhauser Gate</span>
+        <span class="marquee-item">Wallace Corp</span>
+        <span class="marquee-item">Los Angeles <span>2049</span></span>
+        <span class="marquee-item">Baseline Test</span>
+        <span class="marquee-item">Joi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="py-24 px-6 relative">
+    <div class="ambient-glow glow-magenta" style="top: 10%; right: 20%;"></div>
+    
+    <div class="max-w-4xl mx-auto">
+      <h2 class="section-header reveal">
+        <span>Timeline</span> of Events
+      </h2>
+      
+      <div class="timeline mt-12">
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2019 - November</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">The Voight-Kampff Test</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            Rick Deckard, a retired blade runner, is forced to resume his job. Four Nexus-6 replicants have escaped from an off-world colony and returned to Earth illegally. His mission: retire them.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2019 - November</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Meeting Rachael</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            At the Tyrell Corporation, Deckard discovers that Rachael is an experimental replicant with implanted memories from Tyrell's niece. She doesn't know what she is.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2019 - November</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Roy Batty's Quest</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            Roy Batty, leader of the escaped replicants, seeks his creator to extend his four-year lifespan. His confrontation with Tyrell ends in tragedy.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2019 - November</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Tears in Rain</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            As Roy's life ends, he saves Deckard and delivers his final monologue. "All those moments will be lost in time, like tears in rain." Deckard leaves with Rachael.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2022</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">The Blackout</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            A massive electromagnetic pulse wipes out most electronic records. The event erases databases containing information about replicant production and identities.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2049</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Officer K Discovers the Truth</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            A new blade runner, K, uncovers a long-buried secret: a replicant gave birth. This discovery threatens to destabilize society.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2049</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Finding Deckard</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            K tracks down Deckard, who has been hiding in a desolate Las Vegas. Deckard reveals the truth about his child with Rachael.
+          </p>
+        </div>
+        
+        <div class="timeline-item glass-card">
+          <span class="timeline-year">2049</span>
+          <h3 class="font-['Orbitron'] text-lg mt-2 mb-3">Dying for the Right Cause</h3>
+          <p class="text-[var(--muted)] text-sm leading-relaxed">
+            K rescues Deckard from Wallace Corporation, mortally wounded in the process. "Dying for the right cause is the most human thing we can do."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Characters Section -->
+  <section id="characters" class="py-24 px-6 relative bg-gradient-to-b from-transparent via-[rgba(0,229,255,0.02)] to-transparent">
+    <div class="ambient-glow glow-cyan" style="top: 50%; left: 10%;"></div>
+    
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-header reveal">
+        <span>Characters</span>
+      </h2>
+      
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        <div class="glass-card character-card reveal" data-delay="0">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/>
+              <path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/>
+              <circle cx="12" cy="6" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="character-name">Rick Deckard</h3>
+          <p class="character-role">Blade Runner</p>
+          <p class="character-desc">
+            A former blade runner who falls for a replicant. His existence blurs the line between hunter and hunted.
+          </p>
+          <div class="mt-4 pt-4 border-t border-[var(--border)]">
+            <span class="text-[0.625rem] text-[var(--cyan)] tracking-[0.2em] uppercase">Harrison Ford / 1982</span>
+          </div>
+        </div>
+        
+        <div class="glass-card character-card reveal" data-delay="100">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M9 9h6v6H9z"/>
+              <path d="M9 3v6M15 3v6M9 15v6M15 15v6M3 9h6M15 9h6M3 15h6M15 15h6"/>
+            </svg>
+          </div>
+          <h3 class="character-name">K</h3>
+          <p class="character-role">Blade Runner Unit KD6-3.7</p>
+          <p class="character-desc">
+            A replicant blade runner who questions his own identity. His journey leads him to sacrifice everything.
+          </p>
+          <div class="mt-4 pt-4 border-t border-[var(--border)]">
+            <span class="text-[0.625rem] text-[var(--cyan)] tracking-[0.2em] uppercase">Ryan Gosling / 2049</span>
+          </div>
+        </div>
+        
+        <div class="glass-card character-card reveal" data-delay="200">
+          <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/>
+              <line x1="12" y1="22" x2="12" y2="15.5"/>
+              <polyline points="22,8.5 12,15.5 2,8.5"/>
+              <line x1="2" y1="8.5" x2="12" y2="2"/>
+              <line x1="22" y1="8.5" x2="12" y2="2"/>
+            </svg>
+          </div>
+          <h3 class="character-name">Joi</h3>
+          <p class="character-role">AI Companion</p>
+          <p class="character-desc">
+            An artificial intelligence who loves a replicant. Her programmed devotion becomes genuine emotion.
+          </p>
+          <div class="mt-4 pt-4 border-t border-[var(--border)]">
+            <span class="text-[0.625rem] text-[var(--cyan)] tracking-[0.2em] uppercase">Ana de Armas / 2049</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid md:grid-cols-4 gap-4 mt-8">
+        <div class="glass-card p-4 reveal text-center" data-delay="300">
+          <h4 class="font-['Orbitron'] text-sm">Roy Batty</h4>
+          <p class="text-[0.625rem] text-[var(--magenta)] mt-1 tracking-wider">Nexus-6 Combat Model</p>
+        </div>
+        <div class="glass-card p-4 reveal text-center" data-delay="350">
+          <h4 class="font-['Orbitron'] text-sm">Rachael</h4>
+          <p class="text-[0.625rem] text-[var(--magenta)] mt-1 tracking-wider">Experimental Replicant</p>
+        </div>
+        <div class="glass-card p-4 reveal text-center" data-delay="400">
+          <h4 class="font-['Orbitron'] text-sm">Niander Wallace</h4>
+          <p class="text-[0.625rem] text-[var(--magenta)] mt-1 tracking-wider">Tyrell's Successor</p>
+        </div>
+        <div class="glass-card p-4 reveal text-center" data-delay="450">
+          <h4 class="font-['Orbitron'] text-sm">Luv</h4>
+          <p class="text-[0.625rem] text-[var(--magenta)] mt-1 tracking-wider">Wallace's Enforcer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Themes Section -->
+  <section id="themes" class="py-24 px-6 relative">
+    <div class="ambient-glow glow-magenta" style="top: 30%; right: 5%;"></div>
+    
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-header reveal">
+        <span>Themes</span>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <div class="glass-card theme-panel reveal">
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M6 21v-2a6 6 0 0112 0v2"/>
+              <path d="M12 12v9"/>
+              <path d="M8 16l4-4 4 4"/>
+              <circle cx="12" cy="8" r="6" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <h3 class="theme-title">Identity</h3>
+          <p class="text-[var(--muted)] leading-relaxed mt-6">
+            What makes us human? Both films relentlessly question the nature of identity. Replicants with implanted memories, an AI capable of love, a blade runner who might not be human.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Self-Discovery</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Authenticity</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Soul</span>
+          </div>
+        </div>
+        
+        <div class="glass-card theme-panel reveal" data-delay="100">
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+              <circle cx="6" cy="6" r="1" fill="currentColor"/>
+              <rect x="11" y="11" width="8" height="8" rx="1"/>
+              <path d="M14 14h2M14 17h2"/>
+            </svg>
+          </div>
+          <h3 class="theme-title">Memory</h3>
+          <p class="text-[var(--muted)] leading-relaxed mt-6">
+            Memories define us. Rachael's entire identity is built on borrowed recollections. K's discovery that his childhood memory might be real drives his entire journey.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Implanted</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">False</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Inherited</span>
+          </div>
+        </div>
+        
+        <div class="glass-card theme-panel reveal" data-delay="200">
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="theme-title">Humanity</h3>
+          <p class="text-[var(--muted)] leading-relaxed mt-6">
+            "More human than human" is both Tyrell's motto and the films' central paradox. Roy Batty displays more empathy and grace than most humans.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Empathy</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Sacrifice</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Love</span>
+          </div>
+        </div>
+        
+        <div class="glass-card theme-panel reveal" data-delay="300">
+          <div class="theme-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+              <path d="M12 2a10 10 0 0110 10"/>
+              <path d="M12 2a10 10 0 00-10 10"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <h3 class="theme-title">Mortality</h3>
+          <p class="text-[var(--muted)] leading-relaxed mt-6">
+            The four-year lifespan of replicants makes every moment precious. Roy's pursuit of extended life becomes his tragedy and redemption.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Finite Life</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Legacy</span>
+            <span class="text-[0.625rem] px-3 py-1 border border-[var(--border)] text-[var(--muted)]">Time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quotes Section -->
+  <section id="quotes" class="py-24 px-6 relative bg-gradient-to-b from-transparent via-[rgba(255,0,102,0.02)] to-transparent">
+    <div class="ambient-glow glow-cyan" style="top: 20%; left: 20%;"></div>
+    
+    <div class="max-w-4xl mx-auto">
+      <h2 class="section-header reveal">
+        <span>Quote</span> Wall
+      </h2>
+      
+      <div class="space-y-8 mt-12">
+        <div class="quote-item glass-card reveal" data-quote="0">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">Roy Batty</span>
+          <p class="quote-movie">Blade Runner (1982)</p>
+        </div>
+        
+        <div class="quote-item glass-card reveal" data-quote="1">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">Rick Deckard</span>
+          <p class="quote-movie">Blade Runner (1982)</p>
+        </div>
+        
+        <div class="quote-item glass-card reveal" data-quote="2">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">K</span>
+          <p class="quote-movie">Blade Runner 2049 (2017)</p>
+        </div>
+        
+        <div class="quote-item glass-card reveal" data-quote="3">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">Joi</span>
+          <p class="quote-movie">Blade Runner 2049 (2017)</p>
+        </div>
+        
+        <div class="quote-item glass-card reveal" data-quote="4">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">Niander Wallace</span>
+          <p class="quote-movie">Blade Runner 2049 (2017)</p>
+        </div>
+        
+        <div class="quote-item glass-card reveal" data-quote="5">
+          <p class="quote-text" data-typewriter></p>
+          <span class="quote-author">Roy Batty</span>
+          <p class="quote-movie">Blade Runner (1982)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-[var(--border)]">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="font-['Orbitron'] text-sm tracking-[0.3em] mb-4">
+        KHALED<span class="text-[var(--cyan)]">MAZOUZI22</span>
+      </p>
+      <p class="text-[var(--muted)] text-xs max-w-md mx-auto">
+        A tribute to the visionary works of Ridley Scott, Denis Villeneuve, Hampton Fancher, and Philip K. Dick.
+      </p>
+      <div class="flex justify-center gap-8 mt-6">
+        <a href="#hero" class="nav-link">Top</a>
+        <a href="#timeline" class="nav-link">Timeline</a>
+        <a href="#characters" class="nav-link">Characters</a>
+        <a href="#quotes" class="nav-link">Quotes</a>
+      </div>
+      <p class="text-[0.625rem] text-[var(--muted)] mt-8 tracking-wider">
+        MADE WITH PURPOSE // 2024
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const quotes = [
+      "I've seen things you people wouldn't believe. Attack ships on fire off the shoulder of Orion. I watched C-beams glitter in the dark near the Tannhauser Gate. All those moments will be lost in time, like tears in rain. Time to die.",
+      "Replicants are like any other machine - they're either a benefit or a hazard. If they're a benefit, it's not my problem.",
+      "All the best memories are hers. Dying for the right cause is the most human thing we can do.",
+      "I always knew you were special. Maybe that's why I love you.",
+      "Every leap of civilization was built off the back of a disposable work force. We lost our stomach for slaves, unless engineered.",
+      "Quite an experience to live in fear, isn't it? That's what it is to be a slave."
+    ];
+
+    const rainCanvas = document.getElementById('rain-canvas');
+    const ctx = rainCanvas.getContext('2d');
+    let rainDrops = [];
+    const maxDrops = 200;
+
+    function resizeCanvas() {
+      rainCanvas.width = window.innerWidth;
+      rainCanvas.height = window.innerHeight;
+      initRain();
+    }
+
+    function initRain() {
+      rainDrops = [];
+      for (let i = 0; i < maxDrops; i++) {
+        rainDrops.push({
+          x: Math.random() * rainCanvas.width,
+          y: Math.random() * rainCanvas.height,
+          length: Math.random() * 20 + 10,
+          speed: Math.random() * 15 + 8,
+          opacity: Math.random() * 0.3 + 0.1
+        });
+      }
+    }
+
+    function drawRain() {
+      ctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+      
+      for (let drop of rainDrops) {
+        ctx.beginPath();
+        ctx.moveTo(drop.x, drop.y);
+        ctx.lineTo(drop.x + 1, drop.y + drop.length);
+        ctx.strokeStyle = `rgba(100, 180, 255, ${drop.opacity})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        drop.y += drop.speed;
+        drop.x += 1;
+        
+        if (drop.y > rainCanvas.height) {
+          drop.y = -drop.length;
+          drop.x = Math.random() * rainCanvas.width;
+        }
+      }
+      
+      requestAnimationFrame(drawRain);
+    }
+
+    const cityFar = document.getElementById('city-far');
+    const cityMid = document.getElementById('city-mid');
+    const cityNear = document.getElementById('city-near');
+
+    function updateParallax() {
+      const scroll = window.pageYOffset;
+      
+      if (cityFar) cityFar.style.transform = `translateY(${scroll * 0.1}px)`;
+      if (cityMid) cityMid.style.transform = `translateY(${scroll * 0.2}px)`;
+      if (cityNear) cityNear.style.transform = `translateY(${scroll * 0.3}px)`;
+    }
+
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(updateParallax);
+    });
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.delay) || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+            
+            const typewriterEl = entry.target.querySelector('[data-typewriter]');
+            if (typewriterEl) {
+              const quoteIndex = parseInt(entry.target.dataset.quote);
+              if (quoteIndex >= 0 && quoteIndex < quotes.length) {
+                typewriterEffect(typewriterEl, quotes[quoteIndex]);
+              }
+            }
+          }, delay);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .timeline-item').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    function typewriterEffect(element, text) {
+      if (!element) return;
+      
+      element.innerHTML = '';
+      let charIndex = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'typewriter-cursor';
+      
+      function type() {
+        if (charIndex < text.length) {
+          element.textContent = text.substring(0, charIndex + 1);
+          element.appendChild(cursor);
+          charIndex++;
+          
+          let speed = 30;
+          if (text[charIndex] === '.' || text[charIndex] === ',') speed = 150;
+          else if (text[charIndex] === ' ') speed = 50;
+          
+          setTimeout(type, speed);
+        } else {
+          element.appendChild(cursor);
+        }
+      }
+      
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        element.textContent = text;
+        element.appendChild(cursor);
+      } else {
+        type();
+      }
+    }
+
+    document.querySelectorAll('.character-card').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-8px)';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+      });
+    });
+
+    document.querySelectorAll('.theme-panel').forEach((panel) => {
+      panel.addEventListener('mouseenter', () => {
+        const icon = panel.querySelector('.theme-icon svg');
+        if (icon) icon.style.transform = 'scale(1.1) rotate(5deg)';
+      });
+      
+      panel.addEventListener('mouseleave', () => {
+        const icon = panel.querySelector('.theme-icon svg');
+        if (icon) icon.style.transform = 'scale(1) rotate(0deg)';
+      });
+    });
+
+    const glitchTitle = document.querySelector('.glitch-title');
+    if (glitchTitle) {
+      glitchTitle.addEventListener('mouseenter', () => {
+        const style = document.createElement('style');
+        style.id = 'glitch-hover';
+        style.textContent = `
+          .glitch-title::before {
+            animation: glitch-intense 0.3s infinite linear !important;
+          }
+          .glitch-title::after {
+            animation: glitch-intense 0.3s infinite linear reverse !important;
+          }
+          @keyframes glitch-intense {
+            0% { transform: translateX(-3px) skewX(-1deg); }
+            25% { transform: translateX(3px) skewX(1deg); }
+            50% { transform: translateX(-3px); }
+            75% { transform: translateX(3px) skewX(-1deg); }
+            100% { transform: translateX(0); }
+          }
+        `;
+        document.head.appendChild(style);
+      });
+      
+      glitchTitle.addEventListener('mouseleave', () => {
+        const hoverStyle = document.getElementById('glitch-hover');
+        if (hoverStyle) hoverStyle.remove();
+      });
+    }
+
+    let glowTimeout = null;
+    document.addEventListener('mousemove', (e) => {
+      if (glowTimeout) return;
+      
+      glowTimeout = setTimeout(() => {
+        const glows = document.querySelectorAll('.ambient-glow');
+        glows.forEach((glow, index) => {
+          const speed = (index + 1) * 0.01;
+          const x = (e.clientX - window.innerWidth / 2) * speed;
+          const y = (e.clientY - window.innerHeight / 2) * speed;
+          glow.style.transform = `translate(${x}px, ${y}px)`;
+        });
+        glowTimeout = null;
+      }, 50);
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) drawRain();
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
